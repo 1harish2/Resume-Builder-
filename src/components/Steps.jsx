@@ -6,6 +6,7 @@ import StepLabel from '@mui/material/StepLabel';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
+import { SiPanasonic } from 'react-icons/si';
 
 
 const steps = ['Basic Infomation', 'Contact Details', 'Eduction details','Work Experience','Skills&Certification','Review'];
@@ -16,6 +17,9 @@ const Steps = () => {
   const skillSuggestionArray =['NODE JS','EXPRESS','MONGODB','REACT','ANGULAR','NEXT JS','BOOTSTRAP','TAILWIND','CSS','GIT']
    const [activeStep, setActiveStep] = React.useState(0);
   const [skipped, setSkipped] = React.useState(new Set());
+  const addSkil =()=>{
+    console.log(addSkil)
+  }
   //state for storing use input data
   const [userInput,setUserInput]=React.useState({
     personelData:{
@@ -45,7 +49,30 @@ const Steps = () => {
     summary:''
   })
   console.log(userInput);
-  
+  //creat useRef
+  const userSkillRef=React.useRef()
+  //add Skill
+  const addSkill = (inputSkill) =>{
+   //alert(userSkillRef.current.value)
+   if(inputSkill){
+    if(userInput.skills.includes(inputSkill)){
+      alert('Given Skill is already existing!!! add another....')
+
+    }
+    else{
+      setUserInput({...userInput,skills:[...userInput.skills,inputSkill]})
+
+    }
+   }
+
+
+  }
+ // remove
+ const removeSkill = (skill) =>{
+  setUserInput({...userInput,skills:userInput.skills.filter(item=>item!=skill)})
+
+ }
+   
 
     const isStepOptional = (step) => {
     return step === 1;
@@ -96,11 +123,11 @@ const Steps = () => {
         <div>
           <h3>Personal Details</h3>
           <div className='d-flex row p-3'>
-             <TextField id="standard-basic-name" label="Full Name" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,name:e.target.value}})} />
+             <TextField id="standard-basic-name" label="Full Name" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,name:e.target.value}})} value={userInput.personelData.name} />
               <TextField id="standard-basic-job" label="Job Title" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{
                 ...userInput.personelData,jobTitle:e.target.value
-              }})} />
-               <TextField id="standard-basic-location" label="Location" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,location:e.target.value}})} />
+              }})} value={userInput.personelData.jobTitle}/>
+               <TextField id="standard-basic-location" label="Location" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,location:e.target.value}})}value={userInput.personelData.location} />
 
           </div>
         </div>
@@ -109,11 +136,11 @@ const Steps = () => {
         <div>
           <h3>Contact Details</h3>
           <div className='d-flex row p-3'>
-             <TextField id="standard-basic-email" label="Email" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,email:e.target.value}})}/>
-              <TextField id="standard-basic-phone" label="Phone Number" variant="standard"onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,phone:e.target.value}})} />
-               <TextField id="standard-basic-github" label="Github profile Link" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,github:e.target.value}})}/>
-                <TextField id="standard-basic-linkedin" label="Linkedin Profile Link" variant="standard"onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,linkedin:e.target.value}})} />
-                 <TextField id="standard-basic-portfolio" label="Portfolio Link" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,portfolio:e.target.value}})}/>
+             <TextField id="standard-basic-email" label="Email" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,email:e.target.value}})}value={userInput.personelData.email}/>
+              <TextField id="standard-basic-phone" label="Phone Number" variant="standard"onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,phone:e.target.value}})} value={userInput.personelData.phone}/>
+               <TextField id="standard-basic-github" label="Github profile Link" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,github:e.target.value}})}value={userInput.personelData.github}/>
+                <TextField id="standard-basic-linkedin" label="Linkedin Profile Link" variant="standard"onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,linkedin:e.target.value}})} value={userInput.personelData.linkedin}/>
+                 <TextField id="standard-basic-portfolio" label="Portfolio Link" variant="standard" onChange={e=>setUserInput({...userInput,personelData:{...userInput.personelData,portfolio:e.target.value}})}value={userInput.personelData.portfolio}/>
 
           </div>
         </div>
@@ -122,10 +149,10 @@ const Steps = () => {
         <div>
           <h3>Education Details</h3>
           <div className='d-flex row p-3'>
-             <TextField id="standard-basic-Couse" label="Couse Name" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education,course:e.target.value}})} />
-              <TextField id="standard-basic-College" label="College Name" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education, college:e.target.value}})} />
-                <TextField id="standard-basic-university" label="University" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education,university:e.target.value}})} />
-               <TextField id="standard-basic-Year" label="Year of passout" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education,  year:e.target.value}})}/>
+             <TextField id="standard-basic-Couse" label="Couse Name" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education,course:e.target.value}})}value={userInput.education.course}/>
+              <TextField id="standard-basic-College" label="College Name" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education, college:e.target.value}})} value={userInput.education.college}/>
+                <TextField id="standard-basic-university" label="University" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education,university:e.target.value}})} value={userInput.education.university}/>
+               <TextField id="standard-basic-Year" label="Year of passout" variant="standard" onChange={e=>setUserInput({...userInput,education:{...userInput.education,  year:e.target.value}})} value={userInput.education.year}/>
 
           </div>
         </div>
@@ -134,10 +161,10 @@ const Steps = () => {
         <div>
           <h3>Professional Details</h3>
           <div className='d-flex row p-3'>
-             <TextField id="standard-basic-role" label="Job or Internship" variant="standard" onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, jobRole:e.target.value}})}/>
-              <TextField id="standard-basic-company" label="Company Name" variant="standard"  onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, company:e.target.value}})}/>
-               <TextField id="standard-basic-company location" label="Company Location" variant="standard"  onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, jobLocation:e.target.value}})}/>
-               <TextField id="standard-basic-duration" label="Duration" variant="standard"  onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, duration:e.target.value}})}/>
+             <TextField id="standard-basic-role" label="Job or Internship" variant="standard" onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, jobRole:e.target.value}})}value={userInput.experience.jobRole}/>
+              <TextField id="standard-basic-company" label="Company Name" variant="standard"  onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, company:e.target.value}})}value={userInput.experience.company}/>
+               <TextField id="standard-basic-company location" label="Company Location" variant="standard"  onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, jobLocation:e.target.value}})}value={userInput.experience.jobLocation}/>
+               <TextField id="standard-basic-duration" label="Duration" variant="standard"  onChange={e=>setUserInput({...userInput,experience:{...userInput.experience, duration:e.target.value}})}value={userInput.experience.duration}/>
 
           </div>
         </div>
@@ -146,29 +173,33 @@ const Steps = () => {
         <div>
           <h3>Skills</h3>
           <div className='d-flex align-items-center justify-content-between  p-3'>
-             <TextField sx={{width:'400px'}} id="standard-basic-skill" label="Add skills" variant="standard" />
-              <Button variant="text">ADD</Button>
+             {/* <TextField sx={{width:'400px'}} id="standard-basic-skill" label="Add skills" variant="standard" /> */}
+             <input ref={userSkillRef} type="text" className=" form-control"placeholder='Add Skills' />
+              <Button onClick={()=>addSkill(userSkillRef.current.value)} variant="text">ADD</Button>
 
           </div>
           <h5>Suggestions :</h5>
           <div className="d-flex flex-wrap justify-content-between my-3"> 
             {skillSuggestionArray.map(userSkill=>(
-               <Button className='m-1' key={userSkill} variant="outlined">{userSkill}</Button>
+               <Button onClick={()=>addSkill(userSkill)} className='m-1' key={userSkill} variant="outlined">{userSkill}</Button>
             ))}
           </div>
           <h5>Added skills</h5>
           <div className="d-flex flex-wrap justify-content-between my-3"> 
             {/* span must duplicate according to the user added skill  */}
-           <span className='btn btn-primary  d-flex align-items-center justify-content-center'>React <button className='text-light btn'>X</button></span>
+          {/* add Skill */}
+          {
+            userInput.skills.length>0?userInput.skills.map(skill=>( <span  key={skill} className='btn btn-primary  d-flex align-items-center justify-content-center my-1'>{skill} <button onClick={()=>removeSkill(skill)} className='text-light btn'>X</button></span>)): <samp>NIL</samp>
+          }
           </div>
         </div>
       )
-       case 5: return(
+       case 5: return( 
         <div>
           <h3>Professional Summary</h3>
           <div className='d-flex row p-3'>
              <TextField id="standard-basic-Summary" label="Write a short summary of yourself" multiline rows={4} 
-             defaultValue={'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.'} variant="standard"  onChange={e=>setUserInput({...userInput,summary:e.target.value})}/>
+            variant="standard"  onChange={e=>setUserInput({...userInput,summary:e.target.value})}value={userInput.summary}/>
             
           </div>
         </div>
