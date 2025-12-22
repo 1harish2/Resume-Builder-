@@ -12,4 +12,6 @@
        - create component folder (header,footer)
 6. Setup url for components
       1) install react-router-dom : npm i react-router-dom
+7. Design page
+8. Create state to store data in each user interraction page
         

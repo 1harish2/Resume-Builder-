@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 const LandingPage = () => {
   return (
   <div>
-      <section className='container-fluid first' style={{width:'100%',height:'450px',backgroundImage:"url('https://static.vecteezy.com/system/resources/thumbnails/002/826/433/small/application-for-jobs-and-interviews-concept-female-is-hoping-for-a-resume-and-recruiter-considering-application-hr-manager-making-hiring-decision-free-photo.jpg ",backgroundAttachment:'fixed',backgroundSize:'cover',backgroundPosition:'left'}} id='part1'>
+      <section className='container-fluid  first' style={{width:'100%',height:'100vh',backgroundImage:"url('https://static.vecteezy.com/system/resources/thumbnails/002/826/433/small/application-for-jobs-and-interviews-concept-female-is-hoping-for-a-resume-and-recruiter-considering-application-hr-manager-making-hiring-decision-free-photo.jpg ",backgroundAttachment:'fixed',backgroundSize:'cover',backgroundPosition:'left'}} id='part1'>
         <div className="row pt-5">
           <div className="col-12 col-md-4"></div>
           <div className="col-12 col-md-4 shadow border py-5 rounded mt-5 text-center" style={{backgroundColor:"rgb(255,255,255,0.3)"}}>
@@ -46,7 +46,7 @@ const LandingPage = () => {
          
       </section>
       {/* fixed image */}
-            <section  style={{width:'100%',height:'450px',backgroundImage:"url('https://media.istockphoto.com/id/1359838986/photo/the-manager-is-reading-the-resume-and-is-interviewing-the-new-employee-negotiating-business.jpg?s=612x612&w=0&k=20&c=x6gpp9jg1zb0rJ3Xnvor4dZT8-mAGQ4XAza4y3cN_-w= ",backgroundAttachment:'fixed',backgroundSize:'cover',backgroundPosition:'left'}} id='part1'>
+            <section  style={{width:'100%',height:'100vh',backgroundImage:"url('https://media.istockphoto.com/id/1359838986/photo/the-manager-is-reading-the-resume-and-is-interviewing-the-new-employee-negotiating-business.jpg?s=612x612&w=0&k=20&c=x6gpp9jg1zb0rJ3Xnvor4dZT8-mAGQ4XAza4y3cN_-w= ",backgroundAttachment:'fixed',backgroundSize:'cover',backgroundPosition:'left'}} id='part1'>
       
   
       </section>
